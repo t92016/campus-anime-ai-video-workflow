@@ -8,14 +8,17 @@
 
 ```text
 git clone https://github.com/t92016/zhongyi-anime-character-assets.git ../zhongyi-assets
-git -C ../zhongyi-assets checkout --detach 50d9ea2fd493f6b1acf8c55a5f3dbafc677a54df
+git -C ../zhongyi-assets checkout --detach 7c41836ef974c0cf8396abc9bdf705bd72bf7d63
 python ../zhongyi-assets/verify.py
 ```
 
-沒有 Git 時下載[相同版本 ZIP](https://github.com/t92016/zhongyi-anime-character-assets/archive/50d9ea2fd493f6b1acf8c55a5f3dbafc677a54df.zip)，解壓後在含 manifest.json 的目錄執行 python verify.py。只可讀取網頁的 Agent 可讀[索引](https://raw.githubusercontent.com/t92016/zhongyi-anime-character-assets/50d9ea2fd493f6b1acf8c55a5f3dbafc677a54df/manifest.json)，以同一網址目錄接上每項 path 下載原始檔，由可驗證檔案的工具核對 SHA-256。未核對時標為待驗。
+沒有 Git 時下載[相同版本 ZIP](https://github.com/t92016/zhongyi-anime-character-assets/archive/7c41836ef974c0cf8396abc9bdf705bd72bf7d63.zip)，解壓後在含 manifest.json 的目錄執行 python verify.py。只可讀取網頁的 Agent 可讀[索引](https://raw.githubusercontent.com/t92016/zhongyi-anime-character-assets/7c41836ef974c0cf8396abc9bdf705bd72bf7d63/manifest.json)，以同一網址目錄接上每項 path 下載原始檔，由可驗證檔案的工具核對 SHA-256。未核對時標為待驗。
 
 1. 讀資產庫 AGENTS.md 與 manifest.json。依 characters 下的 AZHONG、XIAOYI、XIAODOUMIAO 取同一 ID 的所有檔案。記錄提交、版本、source_candidate、檔案與雜湊到 qa.md。缺件先重取同版，不自行換聲。
-2. portrait.path 供生圖參考。頂層 badge.path 限阿忠、小義的角色左胸。小豆苗保留黃色豆芽。四視角與表情候選未納入定案包，按鏡頭需要以正式圖衍生。
+2. portrait.path 供生圖參考。頂層 badge.path 限阿忠、小義的角色左胸。小豆苗保留黃色豆芽。四視角與六表情均已核准為 v001。已下載舊版的工作區可另解壓新版到新目錄，確認 verify.py 報告每人 4 個視角、6 個表情及 2 張總表。
+   - 依角色朝向選 views 下的 front、three_quarter、profile 或 back，分別對應正面、四分之三側面、側面、背面。避免鏡像翻轉校徽。
+   - 依情緒選 expressions 下的 neutral、happy、surprised、thoughtful、serious 或 sad，分別對應平靜、開心、驚訝、思考、認真、難過。
+   - 例如小義側身驚訝時，用 characters.XIAOYI.views.profile.path 鎖定側面輪廓，參考 expressions.surprised.path 的眉眼反應。不要直接覆蓋正面五官。嘴型按發聲調整，背面不露臉。sheets 只供對照。
 3. raw.path 是 24 kHz 樣音，搭配 reference_text.path 的原始生成稿。先聽核，差異另存校對稿。依 [TTS 步驟](runtime.md) 把樣音給 --ref-audio、校對後的文字內容給 --ref-text、新台詞給 --text。h3.path 是 48 kHz 單聲道樣音。鎖音影片改用新台詞的排程乾音。
 4. 驗證工具核對檔案與聲音格式。新句仍須聽驗，角色動作與嘴型仍依逐鏡表驗收。授權及付費資源另行確認。
 
@@ -35,7 +38,7 @@ python ../zhongyi-assets/verify.py
 
 ## 圖像從哪裡來
 
-原型來自委託人提供的校園四格圖。最早已在前一部片建立三人的角色資產。內建 image_gen 生成定妝草稿，記錄未公開精確模型版本或 seed。借用三師爸教學的灰底資產呈現方式，不沿用真人外貌。本機 Pillow 去除原校徽白底，保留內部高光、顏色與文字，合成在左胸。半身候選 c003 核准後另存 v001，再製四視角及六表情 c001。影片06接續 Muse.ai 製作的角色擴充圖、腳本、場景等，後續又以 ImageGen 重畫體育及舞蹈分解姿勢。這些步驟都可用其他能接受參考圖的生圖工具完成。
+原型來自委託人提供的校園四格圖。最早已在前一部片建立三人的角色資產。內建 image_gen 生成定妝草稿，記錄未公開精確模型版本或 seed。借用三師爸教學的灰底資產呈現方式，不沿用真人外貌。本機 Pillow 去除原校徽白底，保留內部高光、顏色與文字，合成在左胸。半身候選 c003 核准後另存 v001，再製四視角及六表情 c001，修正小義表情切格後一併定案為 v001。影片06接續 Muse.ai 製作的角色擴充圖、腳本、場景等，後續又以 ImageGen 重畫體育及舞蹈分解姿勢。這些步驟都可用其他能接受參考圖的生圖工具完成。
 
 ### 可直接改寫的生圖提示
 

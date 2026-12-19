@@ -8,9 +8,9 @@
 
 ## 忠義國小續作直接取用 v001
 
-[三位角色的正式資產庫](https://github.com/t92016/zhongyi-anime-character-assets) · [下載固定版本 ZIP](https://github.com/t92016/zhongyi-anime-character-assets/archive/50d9ea2fd493f6b1acf8c55a5f3dbafc677a54df.zip) · [Agent 讀取步驟](docs/cast.md#v001)
+[三位角色的正式資產庫](https://github.com/t92016/zhongyi-anime-character-assets) · [下載固定版本 ZIP](https://github.com/t92016/zhongyi-anime-character-assets/archive/7c41836ef974c0cf8396abc9bdf705bd72bf7d63.zip) · [Agent 讀取步驟](docs/cast.md#v001)
 
-阿忠、小義、小豆苗的定妝圖、透明校徽、原創合成聲線與生成稿已另庫公開。指定忠義原版時，先按角色 ID 取用並驗證，省去重新定妝與選音。其他學校使用自己的角色和校園識別。
+阿忠、小義、小豆苗的定妝圖、四視角、六表情、透明校徽、原創合成聲線與生成稿已另庫公開。指定忠義原版時，先按角色 ID 取用並驗證，省去重新定妝與選音。其他學校使用自己的角色和校園識別。
 
 ## 交給任何 Agent 的起始指令
 
