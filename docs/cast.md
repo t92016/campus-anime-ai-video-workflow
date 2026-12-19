@@ -2,7 +2,24 @@
 
 ## 選擇工作模式
 
-**忠義原版續作**：向委託人取得可用的核准定妝圖、多角度圖、透明校徽、聲線清單及個別參考 WAV 與對應逐字稿。在私有工作區用 ID、版本及 SHA-256 核對。沒有原檔時可做相近風格測試，先標為新候選。文字提示和 seed 無法替代原版聲音或保證圖像完全一致。
+## v001
+
+忠義原版續作先取得[核准資產庫](https://github.com/t92016/zhongyi-anime-character-assets)。從工作流根目錄執行以下指令，將素材放在同層的獨立目錄。已存在時先核對版本與本機修改，勿覆蓋既有工作。
+
+```text
+git clone https://github.com/t92016/zhongyi-anime-character-assets.git ../zhongyi-assets
+git -C ../zhongyi-assets checkout --detach 50d9ea2fd493f6b1acf8c55a5f3dbafc677a54df
+python ../zhongyi-assets/verify.py
+```
+
+沒有 Git 時下載[相同版本 ZIP](https://github.com/t92016/zhongyi-anime-character-assets/archive/50d9ea2fd493f6b1acf8c55a5f3dbafc677a54df.zip)，解壓後在含 manifest.json 的目錄執行 python verify.py。只可讀取網頁的 Agent 可讀[索引](https://raw.githubusercontent.com/t92016/zhongyi-anime-character-assets/50d9ea2fd493f6b1acf8c55a5f3dbafc677a54df/manifest.json)，以同一網址目錄接上每項 path 下載原始檔，由可驗證檔案的工具核對 SHA-256。未核對時標為待驗。
+
+1. 讀資產庫 AGENTS.md 與 manifest.json。依 characters 下的 AZHONG、XIAOYI、XIAODOUMIAO 取同一 ID 的所有檔案。記錄提交、版本、source_candidate、檔案與雜湊到 qa.md。缺件先重取同版，不自行換聲。
+2. portrait.path 供生圖參考。頂層 badge.path 限阿忠、小義的角色左胸。小豆苗保留黃色豆芽。四視角與表情候選未納入定案包，按鏡頭需要以正式圖衍生。
+3. raw.path 是 24 kHz 樣音，搭配 reference_text.path 的原始生成稿。先聽核，差異另存校對稿。依 [TTS 步驟](runtime.md) 把樣音給 --ref-audio、校對後的文字內容給 --ref-text、新台詞給 --text。h3.path 是 48 kHz 單聲道樣音。鎖音影片改用新台詞的排程乾音。
+4. 驗證工具核對檔案與聲音格式。新句仍須聽驗，角色動作與嘴型仍依逐鏡表驗收。授權及付費資源另行確認。
+
+## 新設計與原版規格
 
 **其他校園或新角色**：保留導覽、提問、反應三種戲劇功能，按故事調整人數、配色、名稱、表演和徽章規則。建立自己的角色卡，不要沿用忠義校徽。可自行選擇生圖工具，不需要 Muse.ai、指定的聊天平台或特定角色。
 
