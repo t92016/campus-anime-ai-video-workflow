@@ -1,0 +1,11 @@
+{
+  "fps": 24, "width": 1920, "height": 1080,
+  "shots": [
+    {"id": "G01", "frames": 72, "cues": [
+      {"start": 4, "end": 52, "speaker": "AZHONG", "text": "歡迎來到我們的校園！"}
+    ]},
+    {"id": "G02", "frames": 72, "cues": [
+      {"start": 6, "end": 60, "speaker": "XIAOYI", "text": "一起去操場看看吧！"}
+    ]}
+  ]
+}

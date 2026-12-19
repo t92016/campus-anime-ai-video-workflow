@@ -1,0 +1,17 @@
+*
+!*/
+!.gitignore
+!README.md
+!AGENTS.md
+!docs/*.md
+!templates/*.md
+!examples/demo.json
+!examples/film06.csv
+!tools/*.py
+!tests/*.py
+__pycache__/
+.venv/
+private/
+work/
+output/
+.env*
